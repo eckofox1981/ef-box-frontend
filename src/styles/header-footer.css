@@ -1,0 +1,43 @@
+header {
+  background-color: var(--accent-color);
+  height: 5rem;
+  display: flex;
+}
+
+.title-div {
+  margin: 1rem auto 1rem 2rem;
+  display: flex;
+  align-items: end;
+}
+
+.title-div h1 {
+  margin: 1rem 1rem -0.75rem auto;
+  font-size: 3rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.title-div a {
+  text-decoration: none;
+}
+
+.menu-bar {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: auto 1rem;
+}
+
+footer {
+  background-color: var(--special-color);
+  display: flex;
+  justify-content: center;
+  list-style: none;
+}
+
+footer ul {
+  display: flex;
+  text-decoration: none;
+  list-style: none;
+  gap: 1rem;
+}

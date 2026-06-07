@@ -1,0 +1,43 @@
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-or-create {
+  width: 385px;
+  margin: 5rem 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--dark-grey-background);
+  border-radius: 1rem;
+  padding: 0.5rem;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  background-color: var(--dark-grey-background);
+}
+
+.login-or-create form {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.login-or-create input {
+  margin-left: 0.5rem;
+}
+
+.login-or-create button {
+  align-self: self-end;
+}
+
+.login-container {
+  max-width: 400px;
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: mandatory;
+}
