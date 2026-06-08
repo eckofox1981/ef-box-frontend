@@ -6,14 +6,18 @@ import { useToastStore } from "../store/ToastStore";
 export function LoginBox() {
   const showToast = useToastStore((s) => s.showToast);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e: {
+    preventDefault: () => void;
+    currentTarget: HTMLFormElement | undefined;
+  }) {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
 
     const username = formData.get("username") as string;
     const password = formData.get("password") as string;
+    const { success, error } = await login(username, password);
 
-    if (login(username, password)) {
+    if (success) {
       showToast(
         ToastType.OK,
         `Welcome ${username}`,
@@ -22,8 +26,8 @@ export function LoginBox() {
     } else {
       showToast(
         ToastType.ERROR,
-        "Error while logging in",
-        "Please check your credentials.",
+        "Unable to login:",
+        error ? error : "Could not login",
       );
     }
   }

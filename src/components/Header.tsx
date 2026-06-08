@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 
 import "../styles/header-footer.css";
-import { Home } from "../pages/Home";
 
 export function Header() {
   return (

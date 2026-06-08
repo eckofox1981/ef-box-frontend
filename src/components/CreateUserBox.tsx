@@ -1,13 +1,9 @@
-import { useState } from "react";
-
 import { UserDTO } from "../objects/User";
 
 import { useToastStore } from "../store/ToastStore";
 import { ToastType } from "../objects/enums/ToastType";
 
 export function CreateUserBox() {
-  const [message, setMessage] = useState<string>("");
-  const toast = useToastStore((s) => s.toast);
   const showToast = useToastStore((s) => s.showToast);
 
   function handleSubmit(e: {
