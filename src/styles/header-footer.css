@@ -1,20 +1,24 @@
 header {
   background-color: var(--accent-color);
-  height: 5rem;
+  height: 8rem;
   display: flex;
 }
 
 .title-div {
   margin: 1rem auto 1rem 2rem;
   display: flex;
-  align-items: end;
+  align-items: center;
+  padding: 1rem;
 }
 
-.title-div h1 {
-  margin: 1rem 1rem -0.75rem auto;
-  font-size: 3rem;
-  font-weight: 800;
-  text-decoration: none;
+.title-div img {
+  height: 7rem;
+  width: 7rem;
+  background-color: transparent;
+  align-self: flex-start;
+  background-color: var(--dark-grey-background);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
 }
 
 .title-div a {
