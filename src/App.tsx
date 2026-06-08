@@ -6,6 +6,7 @@ import { Home } from "./pages/Home";
 import { Toast } from "./components/modals/Toast";
 
 import "./styles/App.css";
+import { Account } from "./pages/Account";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/account" element={<Account />} />
       </Routes>
       <Toast />
       <Footer />

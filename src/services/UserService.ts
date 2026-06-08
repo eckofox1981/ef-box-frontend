@@ -1,4 +1,4 @@
-import { UserDTO } from "../objects/User";
+import { User, UserDTO } from "../objects/User";
 
 import { BASEURL } from "./Vars";
 
@@ -10,7 +10,7 @@ const USER_LOGIN_URL = USER_URL + "/login";
 
 //const USER_DELETE_URL = USER_URL + "/delete";
 
-//const USER_INFO_URL = USER_URL + "/info";
+const USER_INFO_URL = USER_URL + "/info";
 
 //const PASS_REC_URL = USER_URL + "/password-recovery";
 
@@ -40,5 +40,37 @@ export async function login(
     return { success: true, error: null };
   } catch (e: any) {
     return { success: false, error: e.message };
+  }
+}
+
+export async function getInfo(): Promise<{
+  success: boolean;
+  error: string | null;
+  user: User | null;
+}> {
+  try {
+    const response = await fetch(USER_INFO_URL, {
+      method: "GET",
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      const message = await response.text();
+      throw new Error(message);
+    }
+    const json = await response.json();
+    const user = new User(
+      json.username,
+      json.userID,
+      json.firstName,
+      json.lastName,
+      json.email,
+      json.roles,
+      json.authorities,
+    );
+
+    return { success: true, error: null, user: user };
+  } catch (e: any) {
+    return { success: false, error: e.message, user: null };
   }
 }

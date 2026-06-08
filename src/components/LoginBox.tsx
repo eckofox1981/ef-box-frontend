@@ -2,9 +2,11 @@ import { ToastType } from "../objects/enums/ToastType";
 import { login } from "../services/UserService";
 
 import { useToastStore } from "../store/ToastStore";
+import { useNavigate } from "react-router-dom";
 
 export function LoginBox() {
   const showToast = useToastStore((s) => s.showToast);
+  const navigate = useNavigate();
 
   async function handleSubmit(e: {
     preventDefault: () => void;
@@ -23,6 +25,7 @@ export function LoginBox() {
         `Welcome ${username}`,
         "Redirecting to account page.",
       );
+      navigate("/account");
     } else {
       showToast(
         ToastType.ERROR,
