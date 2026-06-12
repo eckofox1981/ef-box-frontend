@@ -1,18 +1,11 @@
-export class EFBoxfile {
+export class EFBoxFile {
   fileId: string;
   fileName: string;
   parentFodlerId: string;
-  content: Blob | null;
 
-  constructor(
-    fileId: string,
-    fileName: string,
-    parentFolderId: string,
-    //TODO content: Blob | null,
-  ) {
+  constructor(fileId: string, fileName: string, parentFolderId: string) {
     this.fileId = fileId;
     this.fileName = fileName;
     this.parentFodlerId = parentFolderId;
-    this.content = null;
   }
 }

@@ -4,12 +4,10 @@ import { CreateUserBox } from "../components/CreateUserBox";
 import { LoginBox } from "../components/LoginBox";
 import { ArrowLeft } from "../assets/ArrowLeft";
 import { ArrowRight } from "../assets/ArrowRight";
-import { EFBoxfile } from "../objects/EFBoxFile";
 
 import "../styles/home.css";
 
 export function Home() {
-  console.log(new EFBoxfile("ilhbiolhbl.bl", "jlknlkjn", "lkjnpöoiljnoöin"));
   const containerRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: "left" | "right") => {
@@ -23,8 +21,8 @@ export function Home() {
   return (
     <main>
       <section className="login-container" ref={containerRef}>
-        <CreateUserBox />
         <LoginBox />
+        <CreateUserBox />
       </section>
       <div>
         <button

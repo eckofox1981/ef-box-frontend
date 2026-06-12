@@ -12,7 +12,6 @@ export function CreateUserBox() {
   }) {
     e.preventDefault();
     const formData: FormData = new FormData(e.currentTarget);
-    console.log(formData.get("username"));
     const username = formData.get("username") as string;
     const firstName = formData.get("firstName") as string;
     const lastName = formData.get("lastName") as string;

@@ -1,0 +1,11 @@
+.account-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-data {
+  align-self: center;
+  border: 1px solid var(--accent-color);
+  padding: 1 rem;
+  margin: 1rem;
+}

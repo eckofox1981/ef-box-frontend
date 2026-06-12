@@ -1,0 +1,9 @@
+.folder-and-file-line {
+  display: flex;
+  align-items: center;
+}
+
+.folder {
+  align-self: center;
+  width: fit-content;
+}

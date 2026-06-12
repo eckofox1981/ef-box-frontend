@@ -1,3 +1,4 @@
+import { parseUserRole, type UserRole } from "../objects/enums/UserRoles";
 import { User, UserDTO } from "../objects/User";
 
 import { BASEURL } from "./Vars";
@@ -59,13 +60,14 @@ export async function getInfo(): Promise<{
       throw new Error(message);
     }
     const json = await response.json();
+    const roles: UserRole[] = json.roles.map((r: string) => parseUserRole(r));
     const user = new User(
       json.username,
       json.userID,
       json.firstName,
       json.lastName,
       json.email,
-      json.roles,
+      roles,
       json.authorities,
     );
 

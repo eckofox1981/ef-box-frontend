@@ -1,0 +1,14 @@
+export function FileSvg() {
+  return (
+    <svg
+      className="file-svg"
+      width="800px"
+      height="800px"
+      viewBox="0 0 16 16"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d="M7 0H2V16H14V7H7V0Z" />
+      <path d="M9 0V5H14L9 0Z" />
+    </svg>
+  );
+}

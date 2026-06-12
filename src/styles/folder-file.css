@@ -1,0 +1,13 @@
+.folder-svg {
+  fill: var(--special-color);
+  height: 40px;
+  width: 40px;
+  margin: 1rem;
+}
+
+.file-svg {
+  fill: var(--special-color);
+  height: 40px;
+  width: 40px;
+  margin: 1rem;
+}

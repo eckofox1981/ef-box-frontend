@@ -1,10 +1,12 @@
+import type { UserRole } from "./enums/UserRoles";
+
 export class User {
   username: string;
   userId: string;
   firstName: string;
   lastName: string;
   email: string;
-  roles: string[];
+  roles: UserRole[];
   authorities: string[];
 
   constructor(
@@ -13,7 +15,7 @@ export class User {
     firstName: string,
     lastName: string,
     email: string,
-    roles: string[],
+    roles: UserRole[],
     authorities: string[],
   ) {
     this.username = username;

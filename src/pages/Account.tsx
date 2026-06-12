@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { getInfo } from "../services/UserService";
 import { useToastStore } from "../store/ToastStore";
 import { ToastType } from "../objects/enums/ToastType";
+import { Folders } from "../components/Folders";
+
+import "../styles/account.css";
 
 export function Account() {
   const [loading, setLoading] = useState<boolean>(true);
@@ -19,12 +22,14 @@ export function Account() {
     const userFetched = user;
     setLoading(false);
     setUserHtml(
-      <div>
+      <div className="user-data">
         <h2>{userFetched?.username}</h2>
         <i>{userFetched?.userId}</i>
         <p>
           <strong>Roles: </strong>
-          {userFetched?.roles}
+          {userFetched?.roles.map((r) => {
+            return r + " ";
+          })}
         </p>
         <p>
           <strong>Authorities: </strong>
@@ -40,7 +45,10 @@ export function Account() {
 
   return (
     <main>
-      <section>{loading === true ? <div>LOADING</div> : userHtml}</section>
+      <section className="account-section">
+        {loading === true ? <div>LOADING</div> : userHtml}
+        {loading === true ? <div></div> : <Folders />}
+      </section>
     </main>
   );
 }
