@@ -1,11 +1,46 @@
 .account-section {
   display: flex;
   flex-direction: column;
+  padding: 1rem;
+  align-items: center;
 }
 
 .user-data {
   align-self: center;
   border: 1px solid var(--accent-color);
-  padding: 1 rem;
+  padding: 2rem;
   margin: 1rem;
+  width: fit-content;
+}
+
+.user-data h2 {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+}
+
+.delete-button {
+  background-color: var(--warning-color);
+  color: var(--text-color);
+  height: 2rem;
+  font-family: monospace;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  margin-right: 0;
+  margin-left: auto;
+}
+
+.role-authorities {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.button-row {
+  display: flex;
+  gap: 1rem;
+  margin: auto auto;
+  width: fit-content;
 }

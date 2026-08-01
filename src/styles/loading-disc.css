@@ -1,0 +1,27 @@
+.loading-disc-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-disc {
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+.loading-disc-ring {
+  stroke: var(--special-color);
+  stroke-linecap: round;
+  stroke-dasharray: 31.4;
+  stroke-dashoffset: 0;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,16 @@
+.file-data-display {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--button-std);
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 2px solid var(--text-color);
+  z-index: 1000;
+  min-width: 35%;
+}
+
+.file-button:hover {
+  cursor: pointer;
+}

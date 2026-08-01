@@ -1,65 +1,144 @@
 import { FolderSvg } from "../assets/FolderSvg";
 import { FileSvg } from "../assets/FileSvg";
-import { EFBoxFile } from "../objects/EFBoxFile";
-import { EFBoxFolder } from "../objects/EFBoxFolder";
 import "../styles/folder-file.css";
 import "../styles/folders.css";
+import { useEffect, useState } from "react";
+import { browseFolderMeta, deleteFolder } from "../services/FolderService";
+import { EFBoxFolderMeta } from "../objects/EFBoxFolderMeta";
+import { useToastStore } from "../store/ToastStore";
+import { ToastType } from "../objects/enums/ToastType";
+import { Link } from "react-router-dom";
+import { TrashSvg } from "../assets/TrashSvg";
+import { useConfirmStore } from "../store/ConfirmStore";
 
-export function Folders() {
-  let folder = new EFBoxFolder("yvbkliyhb", "RootFolder", null, [], []);
-  const folder2 = new EFBoxFolder("je22fbnliejb", "Folder2", folder, [], []);
-  const file = new EFBoxFile(
-    "eailsfdbqioaweb",
-    "file",
-    folder.folderId ?? "we<ofkjn<w",
-  );
+interface FoldersProps {
+  folderIds: string[];
+}
 
-  folder?.folders?.push(folder2);
-  folder?.files?.push(file);
+export function Folders({ folderIds }: FoldersProps) {
+  const [loading, setLoading] = useState<boolean>(false);
+  const [folderList, setFolderList] = useState<EFBoxFolderMeta[]>([]);
+  const showToast = useToastStore((s) => s.showToast);
+  const showConfirm = useConfirmStore((s) => s.showConfirm);
 
-  // Add 20 test files to folder2
-  for (let i = 1; i <= 20; i++) {
-    const testFile = new EFBoxFile(
-      `test-file-${i}`,
-      `testfile${i}.txt`,
-      folder2.folderId ?? "we<ofkjn<w",
+  useEffect(() => {
+    loadFolders();
+  }, []);
+
+  const loadFolders = async () => {
+    setLoading(true);
+    await getFolders();
+
+    renderFolders();
+    setLoading(false);
+  };
+
+  const getFolders = async () => {
+    const fList: EFBoxFolderMeta[] = [];
+
+    await Promise.all(
+      folderIds.map(async (id) => {
+        const { success, error, folder } = await browseFolderMeta(id);
+        if (success && folder !== null) {
+          fList.push(folder as EFBoxFolderMeta);
+        } else {
+          showToast(ToastType.ERROR, id, error);
+        }
+      }),
     );
-    folder2.files?.push(testFile);
-  }
+
+    setFolderList(fList);
+    return fList; // Return so caller can wait for it
+  };
+
+  const renderFolders = (): React.ReactNode => {
+    return folderList.map((f) => f && renderFolder(f, 0));
+  };
 
   const renderFolder = (
-    folder: EFBoxFolder,
+    folder: EFBoxFolderMeta,
     depth: number = 0,
   ): React.ReactNode => {
     const indentStyle = { marginLeft: `${depth * 20}px` };
+    const files = folder?.files ? Array.from(folder.files.entries()) : [];
+    const childFolders = folder?.folders ? folder.folders : [];
 
     return (
       <div key={folder.folderId}>
-        <div style={indentStyle} className="folder-and-file-line">
-          {depth > 0 && <span>|_ </span>}
-          <FolderSvg /> {folder.name}
+        <div className="folder-and-file-line">
+          <Link
+            to={`/folder/${folder.folderId}`}
+            className="folder-and-file-line"
+            style={indentStyle}
+          >
+            {depth > 0 && <span>|_ </span>}
+            <FolderSvg /> {folder.name}
+          </Link>
+          <button
+            onClick={trashFolder(folder.folderId, folder.name)}
+            className="transparent"
+          >
+            <TrashSvg />
+          </button>
         </div>
 
-        {folder?.files?.slice(0, 5).map((file: EFBoxFile) => (
+        {files.map((file) => (
           <div
-            key={file.fileId}
+            key={file[0]}
+            className="folder-and-file-line"
             style={{ marginLeft: `${(depth + 1) * 20}px` }}
           >
             <span>|_ </span>
-            <FileSvg /> {file.fileName}
+            <FileSvg /> {file[1]}
           </div>
         ))}
 
-        {folder?.files && folder.files.length > 5 && (
+        {folder?.files && folder.files.size > 5 && (
           <div style={{ marginLeft: `${(depth + 1) * 20}px` }}>
             <span>|_ (...)</span>
+            <TrashSvg />
           </div>
         )}
 
-        {folder?.folders?.map((f: EFBoxFolder) => renderFolder(f, depth + 1))}
+        {childFolders.length > 0
+          ? childFolders.map((f: EFBoxFolderMeta) =>
+              f.folderId ? renderFolder(f, depth + 1) : null,
+            )
+          : null}
       </div>
     );
   };
 
-  return <section className="folder">{renderFolder(folder)}</section>;
+  const trashFolder =
+    (folderId: string | undefined, folderName: string | undefined) =>
+    async () => {
+      if (!folderId || !folderName) {
+        showToast(ToastType.ERROR, "Error", "Folder ID or name is undefined");
+        return;
+      }
+
+      showConfirm(
+        `Are you sure you want to delete folder ${folderName}?`,
+        () => handleDeleteFolder(folderId),
+        () => showToast(ToastType.INFO, "Delete Folder", "Operation cancelled"), // Cancel callback
+      );
+    };
+
+  const handleDeleteFolder = async (folderId: string) => {
+    const { success, message } = await deleteFolder(folderId);
+    if (success) {
+      showToast(ToastType.OK, folderId, message);
+      setTimeout(async () => {
+        await loadFolders();
+      }, 3000);
+    } else {
+      showToast(ToastType.ERROR, folderId, message);
+    }
+  };
+
+  return loading ? (
+    <div>LOADING</div>
+  ) : (
+    <section className="folder">{renderFolders()}</section>
+  );
 }

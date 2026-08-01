@@ -1,0 +1,15 @@
+.new-folder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--dark-grey-background);
+  padding: 20px;
+  border-radius: 2rem;
+  border: 1px solid var(--text-color);
+}
+
+.userId-input {
+  width: 100%;
+  text-align: center;
+}

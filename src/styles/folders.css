@@ -1,9 +1,55 @@
 .folder-and-file-line {
   display: flex;
   align-items: center;
+  width: 100%;
+  height: fit-content;
 }
 
 .folder {
   align-self: center;
   width: fit-content;
+  max-width: 1900px;
+}
+
+.folders {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--text-color);
+  width: 100%;
+  padding: 1rem;
+  margin: 1rem;
+}
+
+.single-folder {
+  display: flex;
+  max-width: 40rem;
+  min-width: fit-content;
+  width: 30rem;
+  align-items: flex-start;
+}
+
+.single-folder :hover {
+  background-color: var(--button-std);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 1rem;
+  margin: 1rem;
+}
+
+.single-file {
+  display: flex;
+  align-items: center;
+  align-items: flex-start;
+}
+
+.single-file:hover {
+  background-color: var(--button-std);
+  border-radius: 0.75rem;
+  cursor: pointer;
 }

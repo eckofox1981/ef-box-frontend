@@ -1,11 +1,21 @@
+import { useState } from "react";
 import { ToastType } from "../objects/enums/ToastType";
 import { login } from "../services/UserService";
 
 import { useToastStore } from "../store/ToastStore";
 import { useNavigate } from "react-router-dom";
+import { PasswordRecovery } from "./modals/PasswordRecovery";
+import { useHiddenOnLoggedOutStore } from "../store/HiddenOnLoggedOut";
 
 export function LoginBox() {
+  const [showPassRecovery, setPassRecovery] = useState<string>("hidden");
   const showToast = useToastStore((s) => s.showToast);
+  const showHiddenOnLoggedIn = useHiddenOnLoggedOutStore(
+    (s) => s.showHiddenOnLoggedIn,
+  );
+  const hideHiddenOnLoggedOut = useHiddenOnLoggedOutStore(
+    (s) => s.hideHiddenOnLoggedOut,
+  );
   const navigate = useNavigate();
 
   async function handleSubmit(e: {
@@ -25,6 +35,7 @@ export function LoginBox() {
         `Welcome ${username}`,
         "Redirecting to account page.",
       );
+      showHiddenOnLoggedIn();
       navigate("/account");
     } else {
       showToast(
@@ -32,8 +43,17 @@ export function LoginBox() {
         "Unable to login:",
         error ? error : "Could not login",
       );
+      hideHiddenOnLoggedOut();
     }
   }
+
+  const displayPassRecovery = () => {
+    setPassRecovery("");
+  };
+
+  const hidePassRecovery = () => {
+    setPassRecovery("hidden");
+  };
 
   return (
     <section className="login-or-create">
@@ -50,7 +70,15 @@ export function LoginBox() {
         <button type="submit" className="account-button">
           Login
         </button>
+        <button
+          type="button"
+          className="discret-button"
+          onClick={displayPassRecovery}
+        >
+          Forgot password?
+        </button>
       </form>
+      <PasswordRecovery visible={showPassRecovery} hide={hidePassRecovery} />
     </section>
   );
 }

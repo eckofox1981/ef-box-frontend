@@ -2,11 +2,18 @@ import { UserDTO } from "../objects/User";
 
 import { useToastStore } from "../store/ToastStore";
 import { ToastType } from "../objects/enums/ToastType";
+import { createUser, login } from "../services/UserService";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { LoadingDisc } from "../assets/LoadingDisc";
 
 export function CreateUserBox() {
+  const [loading, setLoading] = useState<boolean>(false);
   const showToast = useToastStore((s) => s.showToast);
+  const hideToast = useToastStore((s) => s.hideToast);
+  const navigate = useNavigate();
 
-  function handleSubmit(e: {
+  async function handleSubmit(e: {
     preventDefault: () => void;
     currentTarget: HTMLFormElement | undefined;
   }) {
@@ -31,12 +38,47 @@ export function CreateUserBox() {
     const userDTO = new UserDTO(username, firstName, lastName, email, password);
 
     const message = userDTO.checkPropertiesValidity();
+
     if (message !== "ok") {
       showToast(ToastType.ERROR, "Invalid data fields", message);
       return;
-    } else {
-      showToast(ToastType.OK, "Account Created!", "");
+    }
+
+    setLoading(true);
+
+    const response = await createUser(userDTO);
+
+    if (!response.success) {
+      showToast(ToastType.ERROR, "Could Not Create User", response.error);
+      setLoading(false);
       return;
+    }
+
+    if (response.success && response.user) {
+      showToast(
+        ToastType.OK,
+        "Account Created",
+        `User: ${response.user.username} created, redirecting to account page...`,
+      );
+      const loginResponse = await login(response.user.username, password);
+      setLoading(false);
+      if (!loginResponse.success) {
+        showToast(
+          ToastType.ERROR,
+          "Error login in",
+          "Could not log in automatically, please try manually.",
+        );
+        navigate("/");
+        setTimeout(() => {
+          hideToast();
+        }, 3000);
+        return;
+      } else {
+        navigate("/account");
+        setTimeout(() => {
+          hideToast();
+        }, 1000);
+      }
     }
   }
 
@@ -80,7 +122,7 @@ export function CreateUserBox() {
           <input
             type="password"
             name="confirmPassword"
-            placeholder="Confirm youir password"
+            placeholder="Confirm your password"
           />
         </label>
 
@@ -88,6 +130,7 @@ export function CreateUserBox() {
           Create your account
         </button>
       </form>
+      <LoadingDisc loading={loading} />
     </section>
   );
 }

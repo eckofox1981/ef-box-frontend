@@ -2,9 +2,10 @@
   --text-color: hsl(0, 0%, 90%);
   --background-primary: hsl(0, 0%, 10%);
   --accent-color: hsl(192, 70%, 43%);
-  --text-backround-color: hsla(200, 94%, 14%, 0.5);
+  --text-background-color: hsla(200, 94%, 14%, 0.5);
   --special-color: rgb(255, 106, 0);
   --placeholder-color: hsl(0, 0%, 15%);
+  --overlay-opaque: hsla(0, 0%, 15%, 0.828);
   --dark-grey-background: hsl(0, 0%, 20%);
   --button-std: hsl(200, 94%, 14%);
   --error-color: hsl(21, 100%, 50%);
@@ -18,7 +19,6 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 1900px;
   height: 100vh;
   color: var(--text-color);
 }
@@ -35,10 +35,16 @@ main {
   flex: 1;
   width: 100%;
   max-width: 1900px;
+  margin: auto;
 }
 
 section {
   width: 100%;
+}
+
+a {
+  color: var(--text-color);
+  text-decoration: none;
 }
 
 .transparent {
@@ -53,4 +59,63 @@ section {
   padding: 0.75rem;
   font-family: monospace;
   border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.folder-and-file-button {
+  background-color: var(--special-color);
+  color: var(--button-std);
+  height: 3rem;
+  padding: 0.75rem;
+  font-family: monospace;
+  border-radius: 0.75rem;
+  margin: 0.5rem;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.cancel-button {
+  background-color: var(--warning-color);
+  color: var(--text-color);
+  height: 3rem;
+  padding: 0.75rem;
+  font-family: monospace;
+  border-radius: 0.75rem;
+  margin: 0.5rem;
+}
+
+.button-group-horizontal {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: auto;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.upper-right-cross-button {
+  position: fixed;
+  /* postioin to be set for every use, top  and left/right */
+  background-color: var(--warning-color);
+  color: var(--text-color);
+  font-weight: 900;
+  height: 2rem;
+  width: 2rem;
+  font-family: monospace;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  z-index: 2000;
+}
+
+.discret-button {
+  border: none;
+  background-color: transparent;
+  font-style: italic;
+}
+
+.discret-button:hover {
+  cursor: pointer;
+  color: var(--special-color);
 }

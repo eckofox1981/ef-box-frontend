@@ -9,6 +9,7 @@ header {
   display: flex;
   align-items: center;
   padding: 1rem;
+  gap: 1rem;
 }
 
 .title-div img {
@@ -30,6 +31,39 @@ header {
   gap: 1rem;
   list-style: none;
   margin: auto 1rem;
+  align-items: center;
+}
+
+.search-input {
+  background-color: var(--dark-grey-background);
+  height: 3rem;
+  border-radius: 1.5rem;
+  text-align: center;
+  font-family: monospace;
+  color: var(--text-color);
+  width: 25rem;
+}
+
+.search-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--button-std);
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 2px solid var(--text-color);
+  z-index: 1000;
+  min-width: 35%;
+}
+
+.response ul {
+  list-style: none;
+}
+
+.response li {
+  display: flex;
+  align-items: center;
 }
 
 footer {

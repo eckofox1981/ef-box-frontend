@@ -1,0 +1,38 @@
+.confirm-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--button-std);
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 2px solid var(--text-color);
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.button-group {
+  display: flex;
+  width: 75%;
+  justify-content: space-between;
+  margin: 1rem auto;
+}
+
+button {
+  background-color: var(--button-std);
+  color: var(--text-color);
+  height: 3rem;
+  font-family: monospace;
+  border-radius: 0.75rem;
+  margin: 0.5rem;
+}
+
+.confirm-button {
+  background-color: var(--special-color);
+  color: var(--text-color);
+}
+
+.change-name {
+  font-size: 1rem;
+  font-weight: 600;
+}

@@ -1,0 +1,62 @@
+.upload-file {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--button-std);
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 2px solid var(--text-color);
+  z-index: 1000;
+  min-width: 35%;
+  min-height: 20%;
+}
+
+.file-drop-wrapper {
+  margin: 1.5rem 0;
+}
+
+.file-drop-area {
+  position: relative;
+  display: block;
+  border: 2px dashed var(--special-color);
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--placeholder-color);
+  height: 5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.file-drop-area:hover {
+  border: 2px solid var(--special-color);
+  background-color: var(--special-color);
+}
+
+.file-drop-area:active {
+  border: 2px solid var(--special-color);
+  background-color: var(--placeholder-color);
+}
+
+.file-drop-area input {
+  display: none;
+}
+
+.file-drop-area input[type="file"] {
+  display: none;
+}
+
+.file-drop-area:has(input[type="file"]) {
+  background-color: var(--background-primary);
+}
+
+.file-drop-area:has(input[type="file"]:not(:placeholder-shown))
+  .drop-area-text {
+  color: var(--text-color);
+  font-weight: 500;
+  background-color: rebeccapurple;
+}
